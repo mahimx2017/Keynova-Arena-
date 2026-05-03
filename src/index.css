@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-cyber-pink: #ff00ff;
+  --color-cyber-blue: #00ffff;
+  --color-cyber-green: #00ff00;
+  --color-cyber-red: #ff3e3e;
+  --color-cyber-bg: #050505;
+  
+  --shadow-neon-pink: 0 0 10px #ff00ff, 0 0 20px #ff00ff44;
+  --shadow-neon-blue: 0 0 10px #00ffff, 0 0 20px #00ffff44;
+  --shadow-neon-green: 0 0 10px #00ff00, 0 0 20px #00ff0044;
+  --shadow-neon-red: 0 0 10px #ff3e3e, 0 0 20px #ff3e3e44;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cyber-bg);
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+.glow-pink {
+  text-shadow: var(--shadow-neon-pink);
+}
+
+.glow-blue {
+  text-shadow: var(--shadow-neon-blue);
+}
+
+.glow-green {
+  text-shadow: var(--shadow-neon-green);
+}
+
+.glow-red {
+  text-shadow: var(--shadow-neon-red);
+}
+
+.border-glow-pink {
+  border-color: var(--color-cyber-pink);
+  box-shadow: var(--shadow-neon-pink);
+}
+
+.border-glow-blue {
+  border-color: var(--color-cyber-blue);
+  box-shadow: var(--shadow-neon-blue);
+}

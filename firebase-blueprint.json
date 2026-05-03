@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and statistics",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "description": "Public name for leaderboard" },
+        "email": { "type": "string", "format": "email" },
+        "easyReflexAvg": { "type": "number", "description": "Average score in Easy Reflex mode for current cycle" },
+        "easyReflexTotal": { "type": "number", "description": "Total score in Easy Reflex mode for current cycle" },
+        "easyReflexSessions": { "type": "number", "description": "Session count in Easy Reflex mode for current cycle" },
+        "hardReflexAvg": { "type": "number", "description": "Average score in Hard Reflex mode for current cycle" },
+        "hardReflexTotal": { "type": "number", "description": "Total score in Hard Reflex mode for current cycle" },
+        "hardReflexSessions": { "type": "number", "description": "Session count in Hard Reflex mode for current cycle" },
+        "typewriterAvg": { "type": "number", "description": "Average WPM in TypeWriter mode for current cycle" },
+        "overallAvgEasy": { "type": "number", "description": "Weighted average of Easy Reflex and TypeWriter modes" },
+        "overallAvgHard": { "type": "number", "description": "Weighted average of Hard Reflex and TypeWriter modes" },
+        "totalTypewriterWpm": { "type": "number", "description": "Total WPM accumulated in TypeWriter mode" },
+        "typewriterSessions": { "type": "number", "description": "Session count in TypeWriter mode" },
+        "achievements": { "type": "array", "items": { "type": "string" }, "description": "List of unlocked achievement IDs" },
+        "cycleId": { "type": "number", "description": "Current weekly cycle ID for leaderboard resets" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last timestamp of activity" }
+      },
+      "required": ["displayName", "email", "cycleId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Collection of user data"
+    }
+  }
+}
